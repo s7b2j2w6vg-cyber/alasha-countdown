@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24170f">
+<title>حاسبة شارع الأعشى</title>
+<style>
+:root{--bg:#17100c;--panel:#241810;--panel2:#302116;--gold:#d6b06b;--cream:#f3e4c5;--muted:#b9a58a;--line:#6f5234}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#49301d 0,#21160f 45%,#120d09 100%);color:var(--cream);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{width:min(100% - 28px,1000px);margin:auto}.top{padding:16px 0;border-bottom:1px solid #705333;background:#160f0be8;position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;color:var(--gold);letter-spacing:.5px}.nav a{color:var(--cream);text-decoration:none;font-size:13px;margin-inline-start:12px}
+.hero{text-align:center;padding:62px 0 36px}.eyebrow{color:var(--gold);letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(32px,7vw,58px);line-height:1.3;margin:10px 0;color:#f1d9a8;text-shadow:0 4px 20px #000}.hero p{color:var(--muted);margin:8px auto;max-width:620px}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:650px;margin:28px auto}.time{background:linear-gradient(145deg,#3b291a,#20150e);border:1px solid var(--line);border-radius:14px;padding:15px 5px;box-shadow:0 10px 24px #0005}.time strong{display:block;color:var(--gold);font-size:clamp(25px,6vw,38px);line-height:1.3;font-variant-numeric:tabular-nums}.time span{font-size:12px;color:var(--muted)}
+.details{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:20px auto}.pill{border:1px solid var(--line);border-radius:30px;padding:6px 14px;color:#e7d1a6;font-size:13px}
+section{padding:30px 0}.section-title{text-align:center;color:var(--gold);font-size:25px;margin:0 0 18px}.intro{background:#21160f;border-block:1px solid #503a25;padding:24px;text-align:center;border-radius:18px;color:#d8c4a2}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:linear-gradient(150deg,#302116,#1e140e);border:1px solid #5b422a;border-radius:16px;padding:17px;min-height:120px}.card h3{margin:0 0 7px;color:#e5c486;font-size:17px}.card p{margin:0;color:#c8b393;font-size:14px;white-space:pre-wrap}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.photo{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#21160f}.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.photo p{padding:8px 10px;margin:0;color:var(--muted);font-size:13px}
+.admin-toggle,.btn{border:1px solid var(--gold);background:#4a321d;color:#f6e4bd;padding:10px 16px;border-radius:10px;font:inherit;cursor:pointer}.admin{display:none;background:#1d140e;border:1px solid var(--line);padding:18px;border-radius:16px;margin:18px 0 40px}.admin.open{display:block}.admin h3{color:var(--gold);margin:4px 0 12px}.admin label{display:block;color:var(--muted);font-size:13px;margin:10px 0 4px}.admin input,.admin textarea{width:100%;background:#100b08;border:1px solid #6a4d30;color:#fff0d0;border-radius:9px;padding:11px;font:inherit}.admin textarea{min-height:85px}.admin .btn{margin-top:10px}.note{font-size:12px;color:#b99d72;margin-top:12px}.empty{color:#a99170;text-align:center;padding:18px;border:1px dashed #62482d;border-radius:12px}
+footer{text-align:center;color:#9e896e;border-top:1px solid #49331f;padding:22px;font-size:12px}
+@media(max-width:520px){.nav{align-items:flex-start;flex-direction:column}.nav a{margin-inline-start:0;margin-inline-end:10px}.hero{padding-top:42px}.countdown{gap:6px}.time{padding:12px 2px}.time span{font-size:11px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><div class="brand">✦ حاسبة شارع الأعشى</div><nav><a href="#count">العد التنازلي</a><a href="#news">الأخبار</a><a href="#gallery">الصور</a></nav></div></header>
+<main class="wrap">
+<div class="hero">
+<div class="eyebrow">ليالي من ذاكرة الرياض</div>
+<h1>شارع الأعشى</h1>
+<p>نعدّ اللحظات حتى نلتقي من جديد مع حكايات شارع الأعشى.</p>
+<div id="count" class="countdown">
+<div class="time"><strong id="days">--</strong><span>يوم</span></div>
+<div class="time"><strong id="hours">--</strong><span>ساعة</span></div>
+<div class="time"><strong id="minutes">--</strong><span>دقيقة</span></div>
+<div class="time"><strong id="seconds">--</strong><span>ثانية</span></div>
+</div>
+<div class="details"><span class="pill">الموعد المحدد: 10:00 مساءً</span><span class="pill">الحلقتان الأولى والثانية</span><span class="pill">بتوقيت السعودية</span></div>
+<div class="intro">كل حكاية لها بداية… وموعدنا مع بداية حكاية جديدة في شارع الأعشى.</div>
+</div>
+<section id="news"><h2 class="section-title">آخر الأخبار والتحديثات</h2><div id="newsList" class="cards"><div class="empty">لا توجد أخبار مضافة حاليًا.</div></div></section>
+<section id="gallery"><h2 class="section-title">معرض الصور</h2><div id="galleryList" class="gallery"><div class="empty" style="grid-column:1/-1">ستظهر الصور المضافة هنا.</div></div></section>
+<section><h2 class="section-title">رسالة اليوم</h2><div class="card" style="text-align:center"><p id="daily">ترقّبوا الحكاية… فالقادم يحمل الكثير.</p></div></section>
+<section style="text-align:center"><button class="admin-toggle" id="toggleAdmin">إدارة المحتوى</button>
+<div class="admin" id="adminPanel">
+<h3>إضافة خبر</h3><label for="newsTitle">عنوان الخبر</label><input id="newsTitle" placeholder="اكتب عنوان الخبر"><label for="newsBody">تفاصيل الخبر</label><textarea id="newsBody" placeholder="اكتب التفاصيل هنا"></textarea><button class="btn" id="addNews">إضافة الخبر</button>
+<hr style="border-color:#4d3824;margin:22px 0">
+<h3>إضافة صورة</h3><label for="photoFile">اختر صورة من جهازك</label><input id="photoFile" type="file" accept="image/*"><label for="photoCaption">وصف الصورة</label><input id="photoCaption" placeholder="وصف مختصر"><button class="btn" id="addPhoto">إضافة الصورة</button>
+<hr style="border-color:#4d3824;margin:22px 0">
+<h3>تغيير رسالة اليوم</h3><label for="dailyInput">الرسالة</label><textarea id="dailyInput" placeholder="اكتب الرسالة اليومية"></textarea><button class="btn" id="saveDaily">حفظ الرسالة</button>
+<p class="note">تنبيه: هذه لوحة تجريبية تحفظ المحتوى في هذا المتصفح وعلى هذا الجهاز فقط. لن تظهر الإضافات للزوار الآخرين، وقد تُفقد عند مسح بيانات المتصفح. لنشر الأخبار والصور للجميع نحتاج ربط الموقع بقاعدة بيانات وتخزين سحابي.</p>
+</div></section>
+</main>
+<footer>حاسبة شارع الأعشى · تصميم تجريبي مستقل وغير تابع للجهة المنتجة للمسلسل</footer>
+<script>
+const target = new Date('2027-02-08T22:00:00+03:00').getTime();
+function tick(){let d=target-Date.now();if(d<=0){['days','hours','minutes','seconds'].forEach(x=>document.getElementById(x).textContent='0');return}
+const vals={days:Math.floor(d/86400000),hours:Math.floor(d%86400000/3600000),minutes:Math.floor(d%3600000/60000),seconds:Math.floor(d%60000/1000)};
+Object.entries(vals).forEach(([k,v])=>document.getElementById(k).textContent=String(v).padStart(2,'0'))}
+tick();setInterval(tick,1000);
+const $=id=>document.getElementById(id);
+let news=JSON.parse(localStorage.getItem('alashaNews')||'[]');
+let photos=JSON.parse(localStorage.getItem('alashaPhotos')||'[]');
+function renderNews(){ $('newsList').innerHTML=news.length?news.map(n=>`<article class="card"><h3>${escapeHTML(n.title)}</h3><p>${escapeHTML(n.body)}</p></article>`).join(''):'<div class="empty" style="grid-column:1/-1">لا توجد أخبار مضافة حاليًا.</div>'}
+function renderPhotos(){ $('galleryList').innerHTML=photos.length?photos.map(p=>`<article class="photo"><img src="${p.src}" alt=""><p>${escapeHTML(p.caption)}</p></article>`).join(''):'<div class="empty" style="grid-column:1/-1">ستظهر الصور المضافة هنا.</div>'}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderNews();renderPhotos();$('daily').textContent=localStorage.getItem('alashaDaily')||'ترقّبوا الحكاية… فالقادم يحمل الكثير.';
+$('toggleAdmin').onclick=()=>$('adminPanel').classList.toggle('open');
+$('addNews').onclick=()=>{let title=$('newsTitle').value.trim(),body=$('newsBody').value.trim();if(!title||!body){alert('اكتب العنوان والتفاصيل أولًا');return}news.unshift({title,body});localStorage.setItem('alashaNews',JSON.stringify(news));$('newsTitle').value='';$('newsBody').value='';renderNews()};
+$('addPhoto').onclick=()=>{let f=$('photoFile').files[0];if(!f){alert('اختر صورة أولًا');return}let r=new FileReader();r.onload=()=>{photos.unshift({src:r.result,caption:$('photoCaption').value.trim()});try{localStorage.setItem('alashaPhotos',JSON.stringify(photos));renderPhotos();$('photoFile').value='';$('photoCaption').value=''}catch(e){alert('حجم الصور كبير على مساحة المتصفح. جرّب صورة أصغر.')}};r.readAsDataURL(f)};
+$('saveDaily').onclick=()=>{let v=$('dailyInput').value.trim();if(!v){alert('اكتب الرسالة أولًا');return}localStorage.setItem('alashaDaily',v);$('daily').textContent=v;$('dailyInput').value='';alert('تم حفظ الرسالة على هذا الجهاز')};
+</script>
+</body></html>
