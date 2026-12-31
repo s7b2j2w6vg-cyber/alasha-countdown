@@ -1,61 +1,34 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>شارع الأعشى | H STUDIO</title>
-<style>
-:root{--bg:#21170f;--panel:#302216;--gold:#d9b77f;--cream:#f0dfc2;--muted:#bda789}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#4b3521,#1b130d 65%);color:var(--cream);font-family:Tahoma,Arial,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,18px);border-bottom:1px solid #725638}
-.brand{color:var(--gold);font-weight:bold;letter-spacing:2px}.wrap{max-width:920px;margin:auto;padding:22px 16px}
-.hero{text-align:center;padding:28px 12px 18px}.eyebrow{color:var(--muted);letter-spacing:2px}.hero h1{font-size:clamp(32px,7vw,58px);color:var(--gold);margin:12px 0}.hero p{color:var(--muted)}
-.panel{background:linear-gradient(145deg,#3b2a1b,#281b12);border:1px solid #755a39;border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 15px 40px #0005}
-.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.unit{background:#1e150e;border:1px solid #654a2d;border-radius:14px;padding:16px 5px;text-align:center}.num{font-size:clamp(25px,6vw,42px);color:var(--gold);font-weight:bold;font-variant-numeric:tabular-nums}.unit small{color:var(--muted)}
-h2{color:var(--gold);font-size:22px;margin:0 0 14px}.muted{color:var(--muted);line-height:1.8}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{background:#20160f;border:1px solid #5d4329;border-radius:14px;padding:14px;min-height:125px}.tile img{width:100%;height:160px;object-fit:cover;border-radius:10px;margin-top:10px}.btn{border:0;border-radius:10px;background:var(--gold);color:#24180e;padding:12px 16px;font-weight:bold;cursor:pointer}.btn.secondary{background:#4a3522;color:var(--cream);border:1px solid #765839}.section{margin-top:26px}.news{padding:12px 0;border-bottom:1px solid #60482f}.footer{text-align:center;color:var(--muted);padding:30px 10px}
-.admin{display:none}.admin.open{display:block}.field{display:grid;gap:7px;margin:12px 0}input,textarea{width:100%;background:#1d140e;color:var(--cream);border:1px solid #765839;border-radius:9px;padding:11px;font:inherit}textarea{min-height:75px}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none!important}
-@media(max-width:520px){.count{gap:6px}.unit{padding:12px 2px}.grid{grid-template-columns:1fr}.hero{padding-top:18px}}
-</style></head>
-<body>
-<header><div class="brand">H STUDIO</div><button class="btn secondary" id="adminToggle">إدارة الموقع</button></header>
-<main class="wrap">
-<section class="hero"><div class="eyebrow">ليلة البداية تقترب</div><h1 id="siteTitle">شارع الأعشى</h1><p id="tagline">حكاية ننتظر عودتها...</p></section>
-<section class="panel" style="text-align:center"><h2>باقي على بداية الحكاية</h2><div class="count">
-<div class="unit"><div class="num" id="days">00</div><small>يوم</small></div><div class="unit"><div class="num" id="hours">00</div><small>ساعة</small></div><div class="unit"><div class="num" id="minutes">00</div><small>دقيقة</small></div><div class="unit"><div class="num" id="seconds">00</div><small>ثانية</small></div></div><div class="muted" id="premiere">أول يوم من رمضان · 10:00 مساءً</div><h2 id="countMessage" style="margin-top:14px">حلقتان في ليلة واحدة</h2></section>
-<section class="section"><h2>ليلة البداية</h2><div class="grid"><div class="tile"><b>الحلقة الأولى</b><div class="muted">صورة الحلقة الأولى</div><img id="ep1" class="hidden" alt="الحلقة الأولى"></div><div class="tile"><b>الحلقة الثانية</b><div class="muted">صورة الحلقة الثانية</div><img id="ep2" class="hidden" alt="الحلقة الثانية"></div></div></section>
-<section class="section"><h2>أرشيف الصور</h2><div class="grid" id="gallery"><div class="tile muted">أضف صورك من لوحة الإدارة لتظهر هنا.</div></div></section>
-<section class="section"><h2>آخر الأخبار والتحديثات</h2><div id="news"><div class="news muted">ستظهر هنا أخبار وتحديثات المسلسل.</div></div></section>
-<section class="panel section"><h2>رسالة اليوم</h2><p id="daily" class="muted" style="text-align:center">كل يوم يقرّبنا من الحكاية...</p></section>
-<section class="panel admin" id="admin"><h2>لوحة إدارة الموقع</h2><p class="muted">هذه نسخة تجريبية: التعديلات تحفظ في هذا المتصفح فقط، وليست لوحة إدارة آمنة أو متزامنة للزوار بعد.</p>
-<div class="field"><label>عنوان الموقع</label><input id="editTitle" value="شارع الأعشى"></div>
-<div class="field"><label>العبارة تحت العنوان</label><input id="editTagline" value="حكاية ننتظر عودتها..."></div>
-<div class="field"><label>موعد العرض (بتوقيت السعودية)</label><input id="editDate" type="datetime-local"></div>
-<div class="field"><label>رسالة اليوم</label><textarea id="editDaily">كل يوم يقرّبنا من الحكاية...</textarea></div>
-<div class="field"><label>خبر جديد</label><input id="editNews" placeholder="اكتب خبرًا أو تحديثًا"></div>
-<div class="field"><label>صورة الحلقة الأولى</label><input id="file1" type="file" accept="image/*"></div>
-<div class="field"><label>صورة الحلقة الثانية</label><input id="file2" type="file" accept="image/*"></div>
-<div class="field"><label>إضافة صورة للأرشيف</label><input id="fileGallery" type="file" accept="image/*" multiple></div>
-<div class="admin-actions"><button class="btn" id="save">حفظ التعديلات</button><button class="btn secondary" id="reset">إعادة ضبط النموذج</button></div>
-</section>
-<footer class="footer">H STUDIO · @h_113ff</footer>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-const defaultDate='2027-02-08T22:00';
-let target=new Date(defaultDate);
-function tick(){let diff=Math.max(0,target-Date.now());let d=Math.floor(diff/86400000);let h=Math.floor(diff/3600000)%24;let m=Math.floor(diff/60000)%60;let s=Math.floor(diff/1000)%60;['days','hours','minutes','seconds'].forEach((id,i)=>$(id).textContent=String([d,h,m,s][i]).padStart(2,'0'));if(diff===0)$('countMessage').textContent='بدأت الحكاية!';}
-setInterval(tick,1000);tick();
-$('adminToggle').onclick=()=>$('admin').classList.toggle('open');
-$('editDate').value=defaultDate;
-function readFile(file,cb){const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(file)}
-function showImage(id,data){$(id).src=data;$(id).classList.remove('hidden')}
-$('save').onclick=()=>{
- $('siteTitle').textContent=$('editTitle').value||'شارع الأعشى';$('tagline').textContent=$('editTagline').value;
- $('daily').textContent=$('editDaily').value;target=new Date($('editDate').value);$('premiere').textContent=target.toLocaleString('ar-SA',{dateStyle:'long',timeStyle:'short'});
- const n=$('editNews').value.trim();if(n){const div=document.createElement('div');div.className='news';div.textContent=n;$('news').prepend(div);$('editNews').value=''}
- if($('file1').files[0])readFile($('file1').files[0],v=>showImage('ep1',v));
- if($('file2').files[0])readFile($('file2').files[0],v=>showImage('ep2',v));
- [...$('fileGallery').files].forEach(f=>readFile(f,v=>{const im=document.createElement('img');im.src=v;im.style.cssText='width:100%;height:160px;object-fit:cover;border-radius:10px';const tile=document.createElement('div');tile.className='tile';tile.append(im);$('gallery').append(tile)}));
- alert('تم تطبيق التعديلات في هذه النسخة على هذا المتصفح.');
-};
-$('reset').onclick=()=>location.reload();
-</script></body></html>
+رحلة إلى حكايات الحي
+شارع الأعشى
+العد التنازلي لليلة العرض
+باقي على العرض
+--
+يوم
+--
+ساعة
+--
+دقيقة
+--
+ثانية
+موعد العرض: أول يوم من رمضان — الساعة 10:00 مساءً بتوقيت السعودية
+
+ليلة البداية… حلقتان جديدتان من شارع الأعشى.
+موعد العرض
+موعد الانطلاق
+أول يوم من شهر رمضان
+الساعة
+10:00 مساءً بتوقيت السعودية
+الحلقات
+حلقتان عند بداية العرض
+معرض الصور
+ستُضاف الصور قريبًا.
+آخر الأخبار والتحديثات
+تابعوا هذه المساحة لكل جديد عن شارع الأعشى.
+رسالة اليوم
+كل حكاية لها بداية… وبداية حكايتنا تقترب.
+مشاركة الموقع
+شارك العد التنازلي مع أصدقائك وانتظروا ليلة العرض معًا.
+مشاركة رابط الموقع
+إدارة المحتوى
+فتح لوحة الإدارة
+شارع الأعشى · صفحة متابعة غير رسمية
